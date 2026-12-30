@@ -28,6 +28,58 @@
 
 [查看技能介绍](docs/skills/understanding-codebase.md) · [查看入口技能](.agents/skills/understanding-codebase/SKILL.md)
 
+## 使用 npx skills
+
+以下命令以 Codex 为例，使用 Node.js 22.20.0 或更高版本。先查看仓库中可安装的技能，下面这条命令只列出技能，不会安装。
+
+```sh
+npx skills add Qiuzcc/timegogo-skills --list
+```
+
+### 安装
+
+按需选择一个范围和一条安装命令。CLI 按单个技能识别仓库内容，单独安装 `using-superpowers` 只会安装入口。按当前仓库结构，排除 `understanding-codebase` 即可安装整套 Superpowers。
+
+**项目级** · 在目标项目根目录运行，安装到该项目的 `.agents/skills/`。请在使用技能的项目中执行，避免覆盖本仓库的技能源码。
+
+```sh
+# 全部技能
+npx skills add Qiuzcc/timegogo-skills -a codex -p --skill '*'
+
+# 仅 Superpowers
+npx skills add Qiuzcc/timegogo-skills -a codex -p --skill '*' --exclude understanding-codebase
+
+# 仅 Understanding Codebase
+npx skills add Qiuzcc/timegogo-skills -a codex -p --skill understanding-codebase
+```
+
+**全局** · 在任意目录运行，安装到当前用户的 `~/.agents/skills/`，供多个项目使用。
+
+```sh
+# 全部技能
+npx skills add Qiuzcc/timegogo-skills -a codex -g --skill '*'
+
+# 仅 Superpowers
+npx skills add Qiuzcc/timegogo-skills -a codex -g --skill '*' --exclude understanding-codebase
+
+# 仅 Understanding Codebase
+npx skills add Qiuzcc/timegogo-skills -a codex -g --skill understanding-codebase
+```
+
+### 更新与卸载
+
+项目级命令在目标项目根目录运行。更新时省略技能名会更新该范围内由 CLI 管理的所有技能，包括其他仓库的技能。
+
+| 操作 | 项目级 | 全局 |
+| --- | --- | --- |
+| 查看已安装技能 | `npx skills list` | `npx skills list -g` |
+| 更新全部技能 | `npx skills update -p` | `npx skills update -g` |
+| 更新单个技能 | `npx skills update understanding-codebase -p` | `npx skills update understanding-codebase -g` |
+| 卸载单个技能 | `npx skills remove understanding-codebase -a codex` | `npx skills remove understanding-codebase -a codex -g` |
+| 交互选择要卸载的技能 | `npx skills remove -a codex` | `npx skills remove -a codex -g` |
+
+卸载整套 Superpowers 时，可在交互列表中选择[技能包索引](docs/skills/superpowers.md)中的所有技能。更多选项见 [skills CLI 命令文档](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)。
+
 ## 本地校验
 
 在仓库根目录运行以下命令，需要 Ruby 2.6 或更高版本及其标准库。
